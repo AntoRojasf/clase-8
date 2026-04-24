@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Un fetch</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&family=Merriweather+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+:root{
+    --texto: #333;
+    --fondo: #05C7F2;
+    --blanco: #ffffff;
+    --fuente: "Karla", sans-serif;
+}
+
+#escondido { display: none; }
+
+body {
+    font-family: var(--fuente);
+    background: var(--fondo);
+    color: var(--texto);
+    margin: 0;
+    padding: 0;
+}
+
+div.contenedor {
+    width: calc(100% - 2%);
+    max-width: 600px;
+    padding: 1% 2%;
+    margin: 50px auto;
+    background: var(--blanco);
+    box-shadow: 0 0 3px gray;
+    border-radius: 10px;
+}
+
+h1 {
+    text-align: center;
+    font-weight: 800;
+    font-size: 2.5rem;
+}
+
+/* ← tu código usaba ol pero el profe usa ol también, aquí es ul */
+ul#estudiantes {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+ul#estudiantes li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-top: 1px solid #ddd;
+}
+
+ul#estudiantes li a {
+    text-decoration: none;
+    color: var(--texto);
+    transition: all ease .5s;
+}
+
+ul#estudiantes li a:hover {
+    letter-spacing: .1rem;
+}
+
+figure {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 5% auto;
+}
+
+
+@keyframes feliz {
+    0%   { fill: #05C7F2; transform-origin: center; transform: rotate(0deg); }
+    100% { fill: #F2BE22; transform-origin: center; transform: rotate(300deg); }
+}
+
+@keyframes triste {
+    0%   { fill: #F2BE22; transform-origin: center; transform: rotate(0deg); }
+    100% { fill: #05C7F2; transform-origin: center; transform: rotate(100deg); }
+}
+
+figure svg:first-child g {
+    animation: feliz 5s infinite alternate;
+}
+
+figure svg:last-child g {
+    animation: triste 2s infinite alternate;
+}
+
+#first {
+  display: block;
+}
+
+#second {
+  display: none;
+}
+
+/* Pantallas desde 600px: se oculta #first, se muestra #second */
+@media screen and (min-width: 600px) {
+  #first {
+    display: none;
+  }
+
+  #second {
+    display: block;
+  }
+}
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" id="escondido">
+    <symbol id="bien" viewBox="0 0 100 100">
+        <path d="M13.22,63.58V36.42c0-4.86,2.49-7.81,9.06-7.81V62.33h8.14v9.06h-9.5C15.71,71.39,13.22,68.11,13.22,63.58ZM35,37.67H26.8V28.61h8.26c6.11,0,8.94,3.17,8.94,7.81V63.58c0,5-2.83,7.81-9,7.81Zm18.44-9.06h9.06V71.39H53.39Zm12.23,21,10.07-21h9L74.67,49.32,86.78,69.46v1.93H78Z"/>
+    </symbol>
+    <symbol id="mal" viewBox="0 0 100 100">
+        <path d="M23.41,29.86l4,5.88V55.21L20.92,45.13v25a1.29,1.29,0,0,1-1.36,1.25H13.11l-1.25-1.25V29.86a1.26,1.26,0,0,1,1.25-1.25h7.81A3,3,0,0,1,23.41,29.86Zm22.74-1.25,1.25,1.25V70.14a1.26,1.26,0,0,1-1.25,1.25H38.34a3.1,3.1,0,0,1-2.48-1.25l-4-5V45.25L38.34,55V29.86a1.36,1.36,0,0,1,1.36-1.25ZM66.41,62.33h8.15v9.06H65.05c-5.32,0-7.69-3.28-7.69-7.81V36.42c0-4.86,1.58-7.81,9-7.81ZM88.14,36.42V63.58c0,5-1.25,7.81-9.06,7.81V37.67H70.94V28.61H79.2C86.32,28.61,88.14,31.78,88.14,36.42Z"/>
+    </symbol>
+</svg>
+
+<div class="contenedor">
+    <h1>Clase 8</h1>
+    <ul id="estudiantes"></ul>
+</div>
+<figure>
+    <!-- Carita feliz -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 16">
+        <g>
+            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+            <path d="M4.285 9.567a.5.5 0 0 1 .683.183A3.5 3.5 0 0 0 8 11.5a3.5 3.5 0 0 0 3.032-1.75.5.5 0 1 1 .866.5A4.5 4.5 0 0 1 8 12.5a4.5 4.5 0 0 1-3.898-2.25.5.5 0 0 1 .183-.683M7 6.5C7 7.328 6.552 8 6 8s-1-.672-1-1.5S5.448 5 6 5s1 .672 1 1.5m4 0c0 .828-.448 1.5-1 1.5s-1-.672-1-1.5S9.448 5 10 5s1 .672 1 1.5"/>
+        </g>
+    </svg>
+    <!-- Carita triste -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 32">
+        <g>
+            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+            <path d="M4.285 12.433a.5.5 0 0 0 .683-.183A3.5 3.5 0 0 1 8 10.5c1.295 0 2.426.703 3.032 1.75a.5.5 0 0 0 .866-.5A4.5 4.5 0 0 0 8 9.5a4.5 4.5 0 0 0-3.898 2.25.5.5 0 0 0 .183.683M7 6.5C7 7.328 6.552 8 6 8s-1-.672-1-1.5S5.448 5 6 5s1 .672 1 1.5m4 0c0 .828-.448 1.5-1 1.5s-1-.672-1-1.5S9.448 5 10 5s1 .672 1 1.5"/>
+        </g>
+    </svg>
+</figure>
+
+<script>
+fetch("https://raw.githubusercontent.com/profesorfaco/opr/refs/heads/main/clase-07/registros.json")
+    .then((respuesta) => {
+        if (!respuesta.ok) throw new Error("Error HTTP: " + respuesta.status);
+        return respuesta.json();
+    })
+    .then((datos) => {
+        const donde = document.getElementById("estudiantes");
+        datos.forEach((x) => {
+            var cuantos = [x.uno, x.dos, x.tres, x.cuatro];
+            donde.innerHTML += `<li><a href="${x.cuenta}">${x.nombre}</a> ${pelotitas(cuantos)}</li>`;
+        });
+        function pelotitas(n) {
+            var armado = "";
+            n.forEach((e) => {
+                if (!e) {
+                    armado += `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 100 100"><use href="#mal" fill="#a00"/></svg> `;
+                } else if (e[1]) {
+                    armado += `<a href="${e[0]}" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 100 100"><use href="#bien" fill="#00a"/></svg></a> `;
+                } else {
+                    armado += `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 100 100"><use href="#mal" fill="#a00"/></svg> `;
+                }
+            });
+            return armado;
+        }
+    })
+    .catch((error) => {
+        console.error("Algo salió mal:", error);
+    });
+</script>
+</body>
+</html>
